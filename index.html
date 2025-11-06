@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guardar el nombre en una variable</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #a8edea, #fed6e3);
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background: white;
+      padding: 2rem;
+      border-radius: 1rem;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      width: 320px;
+      text-align: center;
+    }
+
+    h1 {
+      color: #333;
+      margin-bottom: 1rem;
+    }
+
+    input {
+      width: 100%;
+      padding: 0.6rem;
+      border: 1px solid #ccc;
+      border-radius: 0.5rem;
+      font-size: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    button {
+      background-color: #4c63b6;
+      color: white;
+      border: none;
+      padding: 0.6rem 1rem;
+      border-radius: 0.5rem;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background-color: #3544a3;
+    }
+
+    #mensaje {
+      margin-top: 1rem;
+      font-weight: bold;
+      color: #2c3e50;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    #mensaje.mostrar {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Formulario simple</h1>
+    <p>Escribe tu nombre y observa cómo el programa lo guarda en una variable.</p>
+
+    <input type="text" id="nombre" placeholder="Escribe tu nombre aquí">
+    <button onclick="guardarNombre()">Guardar</button>
+
+    <p id="mensaje"></p>
+  </div>
+
+  <script>
+    function guardarNombre() {
+      // La variable almacena el valor del input
+      let nombre = document.getElementById("nombre").value;
+
+      // Validación básica
+      if (nombre.trim() === "") {
+        alert("Por favor, escribe tu nombre.");
+        return;
+      }
+
+      // Mostramos cómo el valor guardado puede reutilizarse
+      let mensaje = document.getElementById("mensaje");
+      mensaje.textContent = "Hola " + nombre + ", tu nombre ha sido guardado en la memoria del programa.";
+      mensaje.classList.add("mostrar");
+
+      // Ejemplo visual en consola del navegador
+      console.log("El nombre guardado en la variable es:", nombre);
+    }
+  </script>
+</body>
+</html>
